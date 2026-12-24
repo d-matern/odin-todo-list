@@ -82,7 +82,9 @@ export class TodoListApiService {
     };
     console.log("Новая задача создана:", newTodo);
 
-    this._projects[projectIndex].addTodo(newTodo);
+    console.log(this._projects[projectIndex]);
+
+    this._projects[projectIndex].todos.push(newTodo);
     this.storageService.setProjects(this._projects);
 
     console.log(
@@ -150,7 +152,11 @@ export class TodoListApiService {
       this._projects[projectIndex],
     );
 
-    this._projects[projectIndex].removeTodoById(todoId);
+    const todos = this._projects[projectIndex].todos.filter(
+      (todo) => todo.id !== todoId,
+    );
+
+    this._projects[projectIndex].todos = [...todos];
     this.storageService.setProjects(this._projects);
 
     console.log(

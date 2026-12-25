@@ -70,7 +70,7 @@ export class TodoListApiService {
 
     console.log(`Создаю новую задачу ${title} для проекта ${projectId}`);
     const id = crypto.randomUUID();
-    const newTodo = {
+    const newTodo = new this.todoItemClass({
       id,
       projectId,
       title,
@@ -79,10 +79,7 @@ export class TodoListApiService {
       priority,
       completed,
       checklist,
-    };
-    console.log("Новая задача создана:", newTodo);
-
-    console.log(this._projects[projectIndex]);
+    });
 
     this._projects[projectIndex].todos.push(newTodo);
     this.storageService.setProjects(this._projects);
@@ -117,7 +114,7 @@ export class TodoListApiService {
     if (todoIndex < 0) throw new Error("Todo not found!");
 
     console.log(`Обновляемая задача ${title} для проекта ${projectId}`);
-    const updatedTodo = {
+    const updatedTodo = new this.todoItemClass({
       id,
       projectId,
       title,
@@ -126,7 +123,7 @@ export class TodoListApiService {
       priority,
       completed,
       checklist,
-    };
+    });
     console.log("Обновленная задача создана:", updatedTodo);
 
     this._projects[projectIndex].todos[todoIndex] = { ...updatedTodo };

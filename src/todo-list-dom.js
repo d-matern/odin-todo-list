@@ -1,19 +1,27 @@
+import {
+  createProjectButton,
+  todoListAddProjectDom,
+} from "./todo-list-add-project-dom.js";
+
 export const todoListDom = (apiService) => {
   const navElement = document.querySelector("nav");
-  const allProjectsElement = document.getElementById("allProjects");
-  const addTodoElement = document.getElementById("addTodo");
+  const homeLinkElement = document.getElementById("homeLink");
+  const addTodoButton = document.getElementById("addTodo");
   const titleElement = document.getElementById("title");
   const contentElement = document.getElementById("content");
 
   let currentOpenProjectId = "";
   let currentOpenTodoId = "";
 
-  allProjectsElement.addEventListener("click", () => {
+  todoListAddProjectDom(apiService, navElement);
+
+  homeLinkElement.addEventListener("click", () => {
+    addTodoButton.style.display = "none";
     currentOpenProjectId = "";
     currentOpenTodoId = "";
   });
 
-  addTodoElement.addEventListener("click", () => {
+  addTodoButton.addEventListener("click", () => {
     if (currentOpenProjectId) {
       apiService.createTodo({
         projectId: currentOpenProjectId,
@@ -30,14 +38,12 @@ export const todoListDom = (apiService) => {
 
   const projects = apiService.getProjects();
   projects.forEach((project) => {
-    const btn = document.createElement("button");
-    btn.setAttribute("type", "button");
-    btn.textContent = project.title;
-    btn.dataset.projectId = project.id;
+    const btn = createProjectButton(project);
 
     btn.addEventListener("click", (e) => {
       const projectId = e.target.dataset.projectId;
       currentOpenProjectId = projectId;
+      addTodoButton.style.display = "block";
 
       if (projectId) {
         const proj = apiService.getProjectById(projectId);

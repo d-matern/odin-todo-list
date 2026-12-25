@@ -9,14 +9,91 @@
   <body>
     <header>
       <nav>
-        <a href="/" id="allProjects">Все проекты</a>
+        <a href="/" id="homeLink">Главная</a>
       </nav>
 
-      <button type="button" id="addTodo">+ Todo</button>
+      <div>
+        <button type="button" id="addProject">+ Project</button>
+        <button type="button" id="addTodo">+ Todo</button>
+      </div>
     </header>
 
     <h1 id="title"></h1>
 
     <div id="content"></div>
+
+    <dialog id="addProjectDialog">
+      <form method="dialog" id="addProjectForm">
+        <div>
+          <label for="projectTitle">Title</label>
+          <input
+            id="projectTitle"
+            type="text"
+            name="title"
+            placeholder="To-do list"
+          />
+        </div>
+
+        <menu>
+          <button id="cancelAddProjectDialog" type="reset">Cancel</button>
+          <button>Add project</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="addTodoDialog">
+      <form method="dialog" id="addTodoForm">
+        <div>
+          <label for="todoProjects">Projects</label>
+          <select id="todoProjects" name="projectId"></select>
+        </div>
+
+        <div>
+          <label for="todoTitle">Title</label>
+          <input
+            id="todoTitle"
+            type="text"
+            name="title"
+            placeholder="Реализовать функционал добавление задачи"
+          />
+        </div>
+
+        <div>
+          <label for="todoDescription">Description</label>
+          <textarea
+            id="todoDescription"
+            name="description"
+            rows="3"
+            placeholder="Реализовать функционал добавление задачи с выбором проекта в который добавляем"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="todoDueDate">Due date</label>
+          <input id="todoDueDate" type="date" name="dueDate" />
+        </div>
+
+        <div>
+          <label for="todoPriority">Priority</label>
+          <select id="todoPriority" name="priority"></select>
+        </div>
+
+        <div>
+          <label for="todoCompleted">Completed</label>
+          <input id="todoCompleted" type="checkbox" name="completed" />
+        </div>
+
+        <div>
+          <button id="todoAddChecklistItem" type="button">
+            + checklist item
+          </button>
+        </div>
+
+        <menu>
+          <button id="cancelAddTodoDialog" type="reset">Cancel</button>
+          <button>Add todo</button>
+        </menu>
+      </form>
+    </dialog>
   </body>
 </html>

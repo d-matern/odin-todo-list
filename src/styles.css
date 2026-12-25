@@ -22,13 +22,59 @@ header {
   nav {
     padding: 1rem;
     display: grid;
+    grid-template-columns: repeat(4, 1fr);
     justify-content: center;
     gap: 0.5rem;
   }
+}
+
+#addTodo {
+  display: none;
 }
 
 #content {
   display: grid;
   grid-template: repeat(5, minmax(150px, 1fr)) / repeat(5, minmax(150px, 1fr));
   gap: 1rem;
+}
+
+/* Базовые стили самого окна */
+dialog {
+  max-width: 500px;
+  width: calc(100% - 2rem);
+  height: 100dvh;
+
+  margin: 0 auto;
+
+  border: none;
+  background: none;
+
+  &:open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  form {
+    width: 100%;
+    padding: 1rem;
+
+    border: none;
+    border-radius: 6px;
+    background-color: #ffffff;
+
+    color: #1f2937;
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+    label {
+      display: block;
+    }
+  }
+
+  menu {
+    margin-top: 1rem;
+  }
 }

@@ -12,8 +12,6 @@ import {
 export const todoListDom = (apiService) => {
   const navElement = document.querySelector("nav");
   const homeLinkElement = document.getElementById("homeLink");
-  const addProjectButton = document.getElementById("addProject");
-  const addTodoButton = document.getElementById("addTodo");
   const titleElement = document.getElementById("title");
   const contentElement = document.getElementById("content");
 
@@ -26,50 +24,63 @@ export const todoListDom = (apiService) => {
   let currentOpenProjectId = "";
   let currentOpenTodoId = "";
 
+  projects.forEach((project) => {
+    const projectElement = createProjectButton(project);
+    navElement.appendChild(projectElement);
+  });
+
   todoListAddProjectDom(apiService, navElement);
-  todoListAddTodoDom(apiService, projects, priorities, contentElement);
+  todoListAddTodoDom(
+    apiService,
+    projects,
+    priorities,
+    contentElement,
+    checkCurrentOpenProjectId,
+  );
+
+  navElement.addEventListener("click", ({ target }) => {
+    const projectButton = target.closest("[data-project-id]");
+    if (!projectButton) return;
+
+    currentOpenProjectId = projectButton.dataset.projectId;
+    render();
+  });
 
   homeLinkElement.addEventListener("click", () => {
-    addProjectButton.style.display = "block";
-    addTodoButton.style.display = "none";
     currentOpenProjectId = "";
     currentOpenTodoId = "";
   });
 
-  projects.forEach((project) => {
-    const btn = createProjectButton(project);
+  contentElement.addEventListener("click", ({ target }) => {
+    const deleteButton =
+      target.closest("[data-project-id") && target.closest("[data-todo-id");
+    if (!deleteButton) return;
 
-    btn.addEventListener("click", (e) => {
-      const projectId = e.target.dataset.projectId;
-      currentOpenProjectId = projectId;
-      console.log(addTodoButton);
+    const projectId = deleteButton.dataset.projectId;
+    const todoId = deleteButton.dataset.todoId;
 
-      addProjectButton.style.display = "none";
-      addTodoButton.style.display = "block";
-
-      if (projectId) {
-        const proj = apiService.getProjectById(projectId);
-
-        titleElement.textContent = proj.title;
-
-        proj.todos.forEach((todo) => {
-          contentElement.appendChild(createTodoCardElement(todo));
-        });
-      }
-    });
-
-    navElement.appendChild(btn);
+    apiService.removeTodo(projectId, todoId);
+    render();
   });
 
   function render() {
     contentElement.replaceChildren();
 
-    projects.forEach((project) =>
-      project.todos.forEach((todo) =>
-        contentElement.appendChild(createTodoElement(todo)),
-      ),
-    );
+    projects.forEach((project) => {
+      if (currentOpenProjectId && project.id === currentOpenProjectId) {
+        titleElement.textContent = project.title;
+
+        project.todos.forEach((todo) => {
+          const todoElement = createTodoCardElement(todo);
+          contentElement.appendChild(todoElement);
+        });
+      }
+    });
   }
 
-  return { render };
+  function checkCurrentOpenProjectId() {
+    return currentOpenProjectId;
+  }
+
+  return { render, checkCurrentOpenProjectId };
 };

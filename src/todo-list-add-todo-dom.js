@@ -3,6 +3,7 @@ const todoListAddTodoDom = (
   projects,
   priorities,
   contentElement,
+  checkCurrentOpenProjectId,
 ) => {
   const addTodoButton = document.getElementById("addTodo");
   const addTodoDialog = document.getElementById("addTodoDialog");
@@ -17,6 +18,8 @@ const todoListAddTodoDom = (
     "cancelAddTodoDialog",
   );
 
+  let openProjectId = "";
+
   projects.forEach((project) => {
     const projElement = createProjectIdOptionElement(project);
     todoProjectIdsElement.appendChild(projElement);
@@ -28,6 +31,14 @@ const todoListAddTodoDom = (
   });
 
   addTodoButton.addEventListener("click", () => {
+    openProjectId = checkCurrentOpenProjectId();
+
+    Array.from(todoProjectIdsElement.children).forEach((el) => {
+      if (openProjectId === el.value) {
+        el.selected = true;
+      }
+    });
+
     addTodoDialog.showModal();
   });
 
@@ -56,13 +67,17 @@ const todoListAddTodoDom = (
       priority,
       completed,
     });
-    const todoCardElement = createTodoCardElement(newTodo);
-    contentElement.appendChild(todoCardElement);
+
+    if (openProjectId) {
+      const todoCardElement = createTodoCardElement(newTodo);
+      contentElement.appendChild(todoCardElement);
+    }
 
     cancelAddTodoDialogButton.click();
   });
 
   cancelAddTodoDialogButton.addEventListener("click", () => {
+    openProjectId = "";
     addTodoDialog.close();
   });
 };

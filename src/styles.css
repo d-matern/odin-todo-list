@@ -28,10 +28,6 @@ header {
   }
 }
 
-#addTodo {
-  display: none;
-}
-
 #content {
   display: grid;
   grid-template: repeat(5, minmax(150px, 1fr)) / repeat(5, minmax(150px, 1fr));

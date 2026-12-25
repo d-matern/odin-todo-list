@@ -70,7 +70,7 @@ export class TodoListApiService {
 
     console.log(`Создаю новую задачу ${title} для проекта ${projectId}`);
     const id = crypto.randomUUID();
-    const newTodo = new this.todoItemClass({
+    const newTodo = new this.todoItemClass(
       id,
       projectId,
       title,
@@ -79,7 +79,7 @@ export class TodoListApiService {
       priority,
       completed,
       checklist,
-    });
+    );
 
     this._projects[projectIndex].todos.push(newTodo);
     this.storageService.setProjects(this._projects);

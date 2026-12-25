@@ -44,17 +44,18 @@
     <dialog id="addTodoDialog">
       <form method="dialog" id="addTodoForm">
         <div>
-          <label for="todoProjects">Projects</label>
-          <select id="todoProjects" name="projectId"></select>
+          <label for="todoProjectIds">Projects *</label>
+          <select id="todoProjectIds" name="projectId" required></select>
         </div>
 
         <div>
-          <label for="todoTitle">Title</label>
+          <label for="todoTitle">Title *</label>
           <input
             id="todoTitle"
             type="text"
             name="title"
             placeholder="Реализовать функционал добавление задачи"
+            required
           />
         </div>
 
@@ -70,7 +71,7 @@
 
         <div>
           <label for="todoDueDate">Due date</label>
-          <input id="todoDueDate" type="date" name="dueDate" />
+          <input id="todoDueDate" type="date" name="dueDate" min="2026-12-25" />
         </div>
 
         <div>
@@ -83,10 +84,14 @@
           <input id="todoCompleted" type="checkbox" name="completed" />
         </div>
 
-        <div>
+        <div id="checklistContainer">
           <button id="todoAddChecklistItem" type="button">
             + checklist item
           </button>
+
+          <fieldset id="checklist">
+            <legend>Checklist</legend>
+          </fieldset>
         </div>
 
         <menu>

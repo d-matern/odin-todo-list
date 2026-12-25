@@ -78,3 +78,8 @@ dialog {
     margin-top: 1rem;
   }
 }
+
+#checklist {
+  display: grid;
+  gap: 0.5rem;
+}

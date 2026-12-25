@@ -93,9 +93,10 @@ function createChecklistInputElement() {
 
 function createTodoCardElement(todo) {
   const todoElement = document.createElement("div");
+  todoElement.dataset.projectId = todo.projectId;
   todoElement.dataset.todoId = todo.id;
 
-  const todoTitleElement = document.createElement("h4");
+  const todoTitleElement = document.createElement("h3");
   todoTitleElement.textContent = todo.title;
 
   const todoDescriptionElement = document.createElement("p");
@@ -104,8 +105,7 @@ function createTodoCardElement(todo) {
   const deleteButtonElement = document.createElement("button");
   deleteButtonElement.setAttribute("type", "button");
   deleteButtonElement.textContent = "Delete";
-  deleteButtonElement.dataset.projectId = todo.projectId;
-  deleteButtonElement.dataset.todoId = todo.id;
+  deleteButtonElement.dataset.action = "delete";
 
   todoElement.append(
     todoTitleElement,

@@ -52,15 +52,26 @@ export const todoListDom = (apiService) => {
   });
 
   contentElement.addEventListener("click", ({ target }) => {
-    const deleteButton =
+    const todoCard =
       target.closest("[data-project-id") && target.closest("[data-todo-id");
-    if (!deleteButton) return;
+    if (!todoCard) return;
 
-    const projectId = deleteButton.dataset.projectId;
-    const todoId = deleteButton.dataset.todoId;
+    const projectId = todoCard.dataset.projectId;
+    const todoId = todoCard.dataset.todoId;
 
-    apiService.removeTodo(projectId, todoId);
-    render();
+    const deleteButton = todoCard && target.closest('[data-action="delete"]');
+
+    if (deleteButton) {
+      apiService.removeTodo(projectId, todoId);
+      render();
+    } else {
+      todoCard.style.display = "flex";
+      todoCard.style.flexDirection = "column";
+      todoCard.style.alignItems = "center";
+      todoCard.style.justifyContent = "center";
+      todoCard.style.gridColumn = "1 / 6";
+      todoCard.style.gridRow = "1 / 6";
+    }
   });
 
   function render() {
